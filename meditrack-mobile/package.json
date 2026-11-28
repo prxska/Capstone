@@ -74,5 +74,8 @@
     "lint": "expo lint",
     "test:e2e": "playwright test"
   },
-  "private": true
+  "private": true,
+  "optionalDependencies": {
+    "lightningcss-linux-x64-gnu": "1.27.0"
+  }
 }

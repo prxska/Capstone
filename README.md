@@ -44,10 +44,34 @@ Sigue estos pasos para levantar el entorno local del frontend móvil correspondi
 3. **Configuración de Variables de Entorno**
    - Crea un archivo `.env` en la raíz de `meditrack-mobile` con las credenciales de conexión al backend de Supabase:
      ```env
-     EXPO_PUBLIC_SUPABASE_URL=[https://akirezlsvgkperdwkxrd.supabase.co](https://akirezlsvgkperdwkxrd.supabase.co)
+     EXPO_PUBLIC_SUPABASE_URL=https://tu-proyecto.supabase.co
      EXPO_PUBLIC_SUPABASE_ANON_KEY=tu_anon_key_aqui
      ```
      *(Nota: La aplicación requiere estas claves para autenticar perfiles y sincronizar recetas).*
+
+## 🐳 Ejecutar MediTrack con Docker
+
+Docker empaqueta la versión web de Expo y la sirve con Nginx en `http://localhost:8080`.
+
+1. Copia el ejemplo de variables:
+   ```bash
+   cd meditrack-mobile
+   copy .env.example .env
+   ```
+
+2. Reemplaza en `.env` la URL y clave anónima de tu proyecto Supabase.
+
+3. Construye e inicia el contenedor:
+   ```bash
+   docker compose up --build
+   ```
+
+4. Abre `http://localhost:8080`.
+
+Detén el contenedor con:
+```bash
+docker compose down
+```
 
 4. **Levantar el Servidor (Modo Túnel)**
    - Para evitar fallos de conectividad entre redes locales o cortafuegos, inicia el empaquetador Metro utilizando un túnel Ngrok:
