@@ -104,17 +104,4 @@ Inicia sesión o crea una cuenta de Expo cuando EAS lo solicite. Al terminar, de
 
 La app puede demostrarse en modo local/invitado sin depender de un servidor propio; los datos de ese modo quedan en el teléfono. Para iniciar sesión, sincronizar datos o usar cuentas, el dispositivo sí necesita internet para conectarse a Supabase (servicio en la nube), pero no hay que mantener un servidor local activo.
 
-## Preparación de la demostración final
 
-Antes de presentar, verificar:
-
-- Celular físico cargado, desbloqueado y en modo activo.
-- Audio, vibración y permisos de notificaciones habilitados.
-- Conectividad a internet para probar cuentas y sincronización.
-- Datos preparados para mostrar citas, medicamentos, perfiles y el historial.
-- Un hilo conductor continuo por funcionalidad:
-  1. Citas: creación, visualización y edición.
-  2. Medicamentos: registro, alarma y confirmación de una toma.
-  3. Perfiles y sincronización: modo local, cuenta y persistencia.
-- Validar el flujo con una persona ajena al equipo y registrar quién realizó la prueba, qué observó y qué ajuste produjo.
-- No presentar como aprobadas las pruebas de hardware, Supabase real o Google real hasta contar con evidencia registrada.
