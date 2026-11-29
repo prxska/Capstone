@@ -1,0 +1,91 @@
+@startuml MediTrack-Casos-de-Uso
+!pragma layout smetana
+title MediTrack — Diagrama de casos de uso
+left to right direction
+skinparam packageStyle rectangle
+
+actor "Paciente / cuidador" as Usuario
+actor "Supabase\n(Auth + PostgreSQL)" as Supabase
+actor "Sistema operativo móvil\n(Expo Notifications)" as Sistema
+
+rectangle "MediTrack (React Native / Expo)" {
+  usecase "Usar modo invitado" as Invitado
+  usecase "Crear cuenta / iniciar sesión" as Autenticacion
+  usecase "Gestionar medicamentos" as Medicamentos
+  usecase "Gestionar citas médicas" as Citas
+  usecase "Gestionar perfiles de cuidado" as Perfiles
+  usecase "Consultar agenda e historial" as Consultar
+  usecase "Recibir recordatorios" as Recordatorios
+  usecase "Confirmar toma u omitir aviso" as Confirmar
+}
+
+Usuario -- Invitado
+Usuario -- Autenticacion
+Usuario -- Medicamentos
+Usuario -- Citas
+Usuario -- Perfiles
+Usuario -- Consultar
+Usuario -- Recordatorios
+Usuario -- Confirmar
+
+Supabase -- Autenticacion
+Supabase -- Medicamentos
+Supabase -- Citas
+Supabase -- Perfiles
+
+Sistema -- Recordatorios
+Confirmar ..> Recordatorios : <<extend>>
+
+note bottom of Invitado
+  El modo invitado conserva los registros
+  localmente en el dispositivo.
+end note
+
+note bottom of Supabase
+  Supabase se usa con una cuenta autenticada.
+  Los avisos se programan localmente en Android/iOS.
+end note
+@enduml
+
+@startuml MediTrack-Secuencia-Toma-Medicamento
+!pragma layout smetana
+title MediTrack — Secuencia para registrar y confirmar una toma
+autonumber
+
+actor "Paciente / cuidador" as Usuario
+participant "MediTrack (app móvil)" as App
+database "AsyncStorage" as Local
+participant "Supabase" as Supabase
+participant "SO móvil / Expo Notifications" as Sistema
+
+Usuario -> App: Completa y guarda un medicamento
+App -> App: Valida los datos ingresados
+
+alt Modo invitado
+  App -> Local: Guarda el medicamento
+  Local --> App: Registro guardado
+else Sesión autenticada
+  App -> Supabase: Inserta el registro en recipes
+  Supabase --> App: Confirma el registro
+end
+
+App -> App: Recalcula las próximas alertas
+opt Android/iOS con permiso de notificaciones
+  App -> Sistema: Programa recordatorios locales
+  Sistema --> App: Confirma programación
+end
+
+... Llega la hora programada ...
+Sistema -> Usuario: Muestra el recordatorio
+Usuario -> App: Pulsa «Ya me la tomé»
+App -> Local: Guarda el estado de la toma
+Local --> App: Confirma persistencia local
+App --> Usuario: Actualiza el aviso y la próxima toma
+
+note over App,Local
+  El registro del medicamento se guarda localmente
+  en modo invitado o en Supabase con sesión iniciada.
+  El historial de tomas se conserva localmente.
+end note
+
+@enduml

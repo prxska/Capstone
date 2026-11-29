@@ -20,7 +20,13 @@ MediTrack es una aplicación móvil interactiva diseñada para el seguimiento y 
 * **Almacenamiento Local:** AsyncStorage.
 * **Compilación y Despliegue:** EAS Build (generación de APK standalone para Android).
 * **Herramientas de Trabajo:** Figma, Visual Studio Code y GitHub.
-    
+
+## Diagramas UML
+
+- [Diagrama de casos de uso](<./Fase 2/Evidencias Proyecto/MediTrack-Casos-de-Uso.png>)
+- [Diagrama de secuencia: registro y confirmación de una toma](<./Fase 2/Evidencias Proyecto/MediTrack-Secuencia-Toma-Medicamento.png>)
+- [Fuente editable PlantUML](<./Fase 2/Evidencias Proyecto/08_Diagramas_UML.puml>)
+
 ---
 
 ## 🚀 Instrucciones de Ejecución (Entorno de Desarrollo)
